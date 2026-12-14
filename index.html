@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CVLite — Pembuat CV ATS-Friendly (100% Privat)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <span class="logo">📄 CVLite</span>
+      <span class="badge" id="ats-score">Skor ATS: 0%</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="load-sample-btn" class="btn btn-ghost" type="button">✨ Isi Contoh</button>
+      <button id="export-json-btn" class="btn btn-ghost" type="button">💾 Backup JSON</button>
+      <label class="btn btn-ghost">
+        📂 Import JSON
+        <input id="import-json-input" type="file" accept="application/json,.json" hidden />
+      </label>
+      <button id="print-btn" class="btn btn-primary" type="button">🖨️ Export PDF</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Editor Panel -->
+    <section class="editor no-print" aria-label="Editor CV">
+      <div class="editor-section">
+        <h2>1. Informasi Pribadi</h2>
+        <div class="grid-2">
+          <label>Nama Lengkap <input id="f-name" class="input" type="text" placeholder="Budi Santoso" /></label>
+          <label>Target Posisi / Headline <input id="f-role" class="input" type="text" placeholder="Frontend Developer Intern" /></label>
+          <label>Email <input id="f-email" class="input" type="email" placeholder="budi@email.com" /></label>
+          <label>No. HP / WhatsApp <input id="f-phone" class="input" type="text" placeholder="+62 812-3456-7890" /></label>
+          <label>Domisili <input id="f-location" class="input" type="text" placeholder="Jakarta, Indonesia" /></label>
+          <label>LinkedIn / GitHub / Portfolio <input id="f-links" class="input" type="text" placeholder="github.com/budi | linkedin.com/in/budi" /></label>
+        </div>
+        <label class="mt">Ringkasan Profil
+          <textarea id="f-summary" class="input" rows="3" placeholder="Mahasiswa semester 6 Teknik Informatika dengan fokus pada pengembangan web..."></textarea>
+        </label>
+      </div>
+
+      <div class="editor-section">
+        <div class="section-head">
+          <h2>2. Pendidikan</h2>
+          <button id="add-edu-btn" class="btn btn-sm btn-secondary" type="button">+ Tambah</button>
+        </div>
+        <div id="edu-editor" class="repeater"></div>
+      </div>
+
+      <div class="editor-section">
+        <div class="section-head">
+          <h2>3. Pengalaman Kerja / Organisasi</h2>
+          <button id="add-exp-btn" class="btn btn-sm btn-secondary" type="button">+ Tambah</button>
+        </div>
+        <div id="exp-editor" class="repeater"></div>
+      </div>
+
+      <div class="editor-section">
+        <div class="section-head">
+          <h2>4. Proyek</h2>
+          <button id="add-proj-btn" class="btn btn-sm btn-secondary" type="button">+ Tambah</button>
+        </div>
+        <div id="proj-editor" class="repeater"></div>
+      </div>
+
+      <div class="editor-section">
+        <h2>5. Keahlian (Skills)</h2>
+        <label>Pisahkan dengan koma atau baris baru
+          <textarea id="f-skills" class="input" rows="3" placeholder="JavaScript, TypeScript, React, Node.js, Git, SQL, Figma"></textarea>
+        </label>
+      </div>
+    </section>
+
+    <!-- Live A4 ATS Preview -->
+    <section class="preview-pane" aria-label="Pratinjau CV ATS">
+      <article id="cv-sheet" class="cv-sheet"></article>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden no-print" role="status"></div>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "cvlite",
+  "version": "1.0.0",
+  "description": "Pembuat CV ATS-friendly 100% privat di browser untuk mahasiswa dan fresh graduate.",
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes serve .",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
